@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Price of Intelligence | How long until the smartest AI goes 90% off?</title>
-<meta name="description" content="Watch AI prices fall month by month, compare two shopping strategies and find the cheapest model at each intelligence level.">
+<title>The Price of AI | How long until the best AI costs 90% less?</title>
+<meta name="description" content="Watch AI prices fall month by month, compare two shopping strategies and find the cheapest model at each score.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="The Price of Intelligence">
-<meta property="og:description" content="How long until the smartest AI goes 90% off? Follow the price of intelligence from September 2023 to December 2026.">
-<meta property="og:image" content="https://azimkhan20002-cmd.github.io/price-of-intelligence/cover.png">
-<meta property="og:url" content="https://azimkhan20002-cmd.github.io/price-of-intelligence/">
+<meta property="og:title" content="The Price of AI">
+<meta property="og:description" content="How long until the best AI costs 90% less? Follow the price of AI from September 2023 to December 2026.">
+<meta property="og:image" content="https://azimkhan20002-cmd.github.io/price-of-ai/cover.png">
+<meta property="og:url" content="https://azimkhan20002-cmd.github.io/price-of-ai/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 15L15 2H30V17L17 30Z' fill='%23ffd60a' stroke='black' stroke-width='3'/%3E%3Ccircle cx='23' cy='9' r='3'/%3E%3C/svg%3E">
 <style>/* CSS */</style>
 </head>
@@ -18,7 +18,7 @@
   <a class="brand display" href="#drop">
     <svg viewBox="0 0 64 50" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
     <path d="M8 4h10l9 31h26M22 12h39l-7 16H26M3 14h10M6 22h9M11 30h6"/><path d="M40 3v17m-7-6 7 7 7-7" stroke="#df0026" stroke-width="5"/></g><circle cx="31" cy="44" r="4.8"/><circle cx="51" cy="44" r="4.8"/></svg>
-    The Price of Intelligence
+    The Price of AI
   </a>
   <nav aria-label="Dashboard views"><a href="#drop" aria-current="location">The drop</a><a href="#time">Time to 90% off</a><a href="#receipt">The receipt</a><a href="#shelf">Today's shelf</a></nav>
   <div class="edition"><div class="barcode"></div><span id="dates"></span></div>
@@ -27,10 +27,11 @@
 <section class="hero wrap" aria-label="The drop">
   <div class="stage">
     <div class="story">
-      <h1 class="display"><span>How long until</span> <span>the smartest</span> <span>AI goes</span> <span class="red">90% off?</span></h1>
+      <h1 class="display"><span>The price</span> <span class="red">of AI</span></h1>
+      <p class="ask">How long until the<br>best AI costs 90% less?</p>
       <div class="burst display"><svg aria-hidden="true" viewBox="0 0 200 200"><polygon id="star"/></svg><div>About <b id="median"></b> months</div></div>
       <p id="finding"></p>
-      <noscript><style>h1{font-size:13cqw}.burst,.deck,#landscape,main>section:not(.hero){display:none}</style>About 7 months. Within a year, cheaper models matched 17 of 21 records for at least 90% less. The 4 still waiting are under 6 months old. Turn on JavaScript to explore.</noscript>
+      <noscript><style>h1{font-size:20cqw}.burst,.deck,#landscape,main>section:not(.hero){display:none}</style>About 7 months. Within a year, cheaper models matched 17 of 21 records for at least 90% less. The 4 still waiting are under 6 months old. Turn on JavaScript to explore.</noscript>
     </div>
     <figure id="landscape">
       <div id="plot" tabindex="0" role="group" aria-label="Price landscape. Arrow keys explore months and ECI levels. Press Home to reset the view." aria-describedby="summary">
@@ -53,7 +54,7 @@
       <output class="display" for="month" id="date"></output>
       <div class="track"><input aria-label="Sale month" type="range" id="month" min="0" value="0"><div aria-hidden="true" id="ticks"></div></div>
     </div>
-    <label class="pick"><span>Intelligence level</span><select id="level" autocomplete="off" aria-label="Intelligence level"></select></label>
+    <label class="pick"><span>Score level</span><select id="level" autocomplete="off" aria-label="Score level"></select></label>
   </div>
   <p id="reading">Each block shows the cheapest price at that score or higher. ECI measures how well AI does on tests. A blank means no model scored that high yet.</p>
 </section>
@@ -62,11 +63,11 @@
   <label class="toggle"><input type="checkbox" id="pro" autocomplete="off" role="switch"> Include OpenAI Pro tiers</label></div>
   <p class="intro" id="timelineText"></p>
   <div id="timeline"></div>
-  <p class="note">“Still full price” means no match at 90% off yet. All prices are USD per million tokens. The switch updates all four views.</p>
+  <p class="note">“New on the shelf” means no match at 90% off yet. All prices are USD per million tokens. The switch updates all four views.</p>
 </div></section>
 <section id="receipt"><div class="wrap">
   <h2>The receipt</h2>
-  <p class="intro">Shopper A buys the smartest AI each month. Shopper B picks the cheapest model that matches or beats an earlier top score.</p>
+  <p class="intro">Shopper A buys the top-scoring AI each month. Shopper B picks the cheapest model that matches or beats an earlier top score.</p>
   <div class="billControls">
     <label>How far back does B look? <output id="lagValue" for="lag"></output><input id="lag" aria-label="Months shopper B looks back" type="range" min="0" max="12" value="6"></label>
     <label>Tokens per month <output id="volumeValue" for="volume"></output><input id="volume" aria-label="Tokens per month" type="range" min="0" max="4" step=".01" value="2" aria-describedby="words"><small id="words">1M tokens is about 750,000 words.</small></label>
@@ -92,11 +93,11 @@
   <div class="notes">
     <div><h3>Where the numbers come from</h3><p id="source"></p><p id="coverage"></p></div>
     <div><h3>What counts as a match?</h3><p>We take the highest ECI score listed each month. Each new record starts a clock. It stops when a model scores at least as high for a tenth of the price or less. If a model is still waiting, we count the months we saw it wait. This is called the Kaplan-Meier method.</p><p id="sensitivity"></p></div>
-    <div><h3>What a dollar buys</h3><p>We blend three parts reading with one part writing. For open models with several hosts we use the median host price. These are list prices. Companies may pay less.</p><p>Models that think longer use more tokens. The price of a finished task may fall less than the price per token.</p></div>
+    <div><h3>What a dollar buys</h3><p>We blend three parts reading with one part writing. For open models with several hosts we use the median host price. These are list prices. Companies may pay less.</p><p>This page tracks prices over time. It is not a ranking of companies.</p><p>Models that think longer use more tokens. The price of a finished task may fall less than the price per token.</p></div>
     <div><h3>Two price fixes</h3><p>We left out Gemini 1.5 Pro in June 2024 because it had the Flash price. We also removed Claude Instant from November 2023 onward because of a misplaced decimal.</p><p>GPT-4 launched in March 2023, before our first snapshot. We use the price when each model first set a record in our data.</p></div>
   </div>
   <details><summary>Monthly source files</summary><div id="snapshots"></div></details>
-  <div class="check"><button class="display" id="check">Check today's prices</button><div>Compare the last snapshot with LiteLLM's live list. About 7 MB. <a href="https://github.com/azimkhan20002-cmd/price-of-intelligence">View the code</a></div></div>
+  <div class="check"><button class="display" id="check">Check today's prices</button><div>Compare the last snapshot with LiteLLM's live list. About 7 MB. <a href="https://github.com/azimkhan20002-cmd/price-of-ai">View the code</a></div></div>
   <div id="report" role="status"></div>
 </div></section>
 </main>

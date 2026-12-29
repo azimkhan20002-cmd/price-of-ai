@@ -114,7 +114,7 @@ function timeline() {
     rows.map(({model,i,match,wait,age})=>`<div class="row ${match?'':'waiting'}">
       <div class="offer"><div><b>${model.n}</b><small>${date(i)} <span class="score">· ${model.e} ECI</span></small></div><span title="${exact(model.price)}">${money(model.price)}</span></div>
       <div class="bar" style="--wait:${left(wait??age)}"><i></i><b>${wait??age} mo${match?'':' so far'}</b></div>
-      <div class="offer">${match?`<div><b>${match.n}</b><small>${date(i+wait)}</small></div><strong title="${exact(match.price)}">${money(match.price)}</strong>`:'<b>Still full price</b>'}</div></div>`).join('')
+      <div class="offer">${match?`<div><b>${match.n}</b><small>${date(i+wait)}</small></div><strong title="${exact(match.price)}">${money(match.price)}</strong>`:'<b>New on the shelf</b>'}</div></div>`).join('')
 }
 
 // Group only adjacent purchases. The same model may change price mid-run.
@@ -153,7 +153,7 @@ function receipt() {
         <span class="${name.length>30?'long':''}">${name} <b>×${count} mo</b></span><i></i><strong>${cost(price)}</strong></div>`
     }).join('')
     $(id).innerHTML=`<h3>Shopper ${id.toUpperCase()}</h3>
-      <div>${id==='a'?'Always the smartest':lag?months(lag)+' back':'Same month'}</div>
+      <div>${id==='a'?'Always the top score':lag?months(lag)+' back':'Same month'}</div>
       <small>${date(items[0].i)} to ${date(end)} · ${tokens} tokens/mo</small>
       <div class="items">${lines}</div>
       <div class="subtotal">Subtotal · ${items.length} mo <span>${cost(total)}</span></div>
@@ -163,7 +163,7 @@ function receipt() {
       <div class="barcode" aria-hidden="true">${document.querySelector('.barcode').innerHTML}</div>`
   }
   $('savings').innerHTML=`<b>Shopper B saves</b><strong class="display">${cost(totalA-totalB)}</strong>
-    <p>That's ${(100*(1-totalB/totalA)).toFixed(1)}% off the bill. ${lag?`B gives up the newest level. On average, B's models score <b>${gap.toFixed(1)} ECI points</b> below A's.`:'Both shoppers buy the newest level.'}</p>`
+    <p>That's ${(100*(1-totalB/totalA)).toFixed(1)}% off the bill. ${lag?`A gets the newest AI first. B waits. On average, B's models score <b>${gap.toFixed(1)} ECI points</b> below A's.`:'Both shoppers buy the newest level.'}</p>`
   bill={...result,volume}
   spendChart()
 }
@@ -259,7 +259,7 @@ function shelf() {
   svg.setAttribute('viewBox',`0 0 ${w} ${h}`)
   points=visible.map(model=>({model,x:X(model.price),y:Y(model.e)}))
   index=0
-  svg.innerHTML='<text x="8" y="15">Intelligence (ECI)</text>'+
+  svg.innerHTML='<text x="8" y="15">Test score (ECI)</text>'+
     ticks.map(e=>`<path d="M43 ${Y(e)}H${w-20}" stroke="#bbb" stroke-dasharray="4 4"/><text x="33" y="${Y(e)+4}" text-anchor="end">${e}</text>`).join('')+
     [.01,.1,1,10,100].map(p=>`<text x="${X(p)}" y="${h-28}" text-anchor="middle">${p<1?money(p):whole(p)}</text>`).join('')+
     `<text x="${w/2}" y="${h-3}" text-anchor="middle">Price per 1M tokens (log)</text>`+
@@ -320,9 +320,9 @@ function refresh() {
   $('maker').innerHTML='<option value="">All makers</option>'+[...new Set(pool.map(x=>x.o))].sort().map(n=>`<option>${n}</option>`).join('')
   $('maker').value=selected
   $('shelfDate').textContent=date(end)
-  $('insight').innerHTML=`${value.n} is the cheapest model at ${threshold}+ ECI. It costs <b>${money(value.price)}</b> per million tokens. The smartest model, ${top.n}, costs <b>${money(top.price)}</b>. That's about <b>${Math.round(top.price/value.price)} times the price</b> for <b>${(top.e-value.e).toFixed(1)} more points</b>.`
+  $('insight').innerHTML=`${value.n} is the cheapest model at ${threshold}+ ECI. It costs <b>${money(value.price)}</b> per million tokens. ${top.n} holds the top score today, <b>${(top.e-value.e).toFixed(1)} points</b> higher, at <b>${money(top.price)}</b>. The right pick depends on the job.`
   shelf()
-  $('sensitivity').textContent=`Scores have error bars. Asking for a match 2 points smarter moves the median from ${mid} to ${months(stats[pro].plus)}. With OpenAI Pro tiers included, the original test gives ${months(stats[1].mid)}.`
+  $('sensitivity').textContent=`Scores have error bars. Asking for a match 2 points higher moves the median from ${mid} to ${months(stats[pro].plus)}. With OpenAI Pro tiers included, the original test gives ${months(stats[1].mid)}.`
   if (live) compare(live)
 }
 $('pro').onchange=refresh
@@ -377,10 +377,9 @@ play(playing)
 // Fit each line like hand-set flyer type, including when the font loads late.
 function fitTitle() {
   const story=document.querySelector('.story')
-  const widths=innerWidth<=700 && !cover?[1,.945,.55,.64]:[1,.945,.54,.61]
-  document.querySelectorAll('h1 span').forEach((line,i)=>{
-    line.style.transform='scaleX('+story.clientWidth*widths[i]/line.offsetWidth+')'
-  })
+  const lines=[...document.querySelectorAll('h1 span')]
+  const scale=story.clientWidth/lines[0].offsetWidth
+  for (const line of lines) line.style.transform='scaleX('+scale+')'
 }
 new ResizeObserver(fitTitle).observe(document.querySelector('.story'))
 document.fonts.ready.then(()=>{fitTitle(); shelf()})

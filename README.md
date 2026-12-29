@@ -1,10 +1,10 @@
-# The Price of Intelligence
+# The Price of AI
 
-How long until another AI matches the smartest model for 90% less?
+How long until another AI matches the best model for 90% less?
 
 **About seven months.** From September 2023 through December 2026, 17 of 21 record scores got a match at a tenth of the price or less within a year. The other four records were all less than six months old when the data ended. We don’t know how long those four will take.
 
-[Open the live dashboard](https://azimkhan20002-cmd.github.io/price-of-intelligence/) or [view the cover](./cover.png).
+[Open the live dashboard](https://azimkhan20002-cmd.github.io/price-of-ai/) or [view the cover](./cover.png).
 
 ## Run it
 
@@ -38,7 +38,7 @@ To rebuild the data, run the numbered scripts in `pipeline` in order from an emp
 
 ## What the numbers leave out
 
-“Smartest” means the highest ECI score on the price list that month. Scores have error bars. Requiring a match to score two points higher moves the median from seven months to eight. Including OpenAI Pro tiers in the original test brings it to six.
+“Best” means the highest ECI score on the price list that month. Scores have error bars. Requiring a match to score two points higher moves the median from seven months to eight. Including OpenAI Pro tiers in the original test brings it to six.
 
 Prices are US dollars per million tokens, with three parts reading to one part writing. For open models with several hosts, we use the median host price. A million tokens is about 750,000 English words. The count varies by language and model. Bills can vary too. Companies may pay less than list price, and models that think longer can use more tokens per task.
 
